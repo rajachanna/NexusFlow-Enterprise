@@ -1,0 +1,16 @@
+{
+  "name": "Inbound lead triage and approval",
+  "description": "Auditable workflow: mark urgency, request human approval for high-value opportunities, and enqueue a simulated notification.",
+  "spec": {
+    "start": "start",
+    "nodes": [
+      {"id": "start", "type": "start", "next": "classify"},
+      {"id": "classify", "type": "condition", "field": "$.payload.budget", "operator": "gte", "value": 1500, "if_true": "vip", "if_false": "standard"},
+      {"id": "vip", "type": "set", "assign": {"priority": "high", "lead_email": "$.payload.email"}, "next": "human_review"},
+      {"id": "human_review", "type": "approval", "message": "Review high-value inquiry from {{payload.name}}", "next": "notify"},
+      {"id": "standard", "type": "set", "assign": {"priority": "normal"}, "next": "notify"},
+      {"id": "notify", "type": "notify", "message": "[SIMULATED] Lead triaged: {{payload.name}} — priority {{vars.priority}}", "next": "done"},
+      {"id": "done", "type": "end"}
+    ]
+  }
+}

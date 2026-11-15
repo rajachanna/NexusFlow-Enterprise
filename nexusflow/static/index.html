@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070c16">
+<meta name="description" content="NexusFlow Enterprise local-first workflow orchestration dashboard with approvals and auditable execution.">
+<title>NexusFlow Enterprise — Workflow Control Plane</title>
+<link rel="stylesheet" href="/static/styles.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="NexusFlow Enterprise homepage">
+      <span class="brand-glyph"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M7 9H18L29 18L18 27H7L18 18L7 9Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="18" cy="18" r="4" fill="currentColor"/></svg></span>
+      <span><strong>NEXUS<span>FLOW</span></strong><small>ENTERPRISE</small></span>
+    </a>
+    <div class="workspace-tile"><span class="workspace-logo">N</span><div><strong>Primary workspace</strong><small id="workspace-id">Authenticate to connect</small></div><span class="down-arrow">⌄</span></div>
+    <div class="nav-section-label">WORKSPACE</div>
+    <nav class="menu" aria-label="Primary navigation">
+      <button type="button" class="nav-item active" data-view="overview"><span class="nav-icon">◫</span><span>Overview</span></button>
+      <button type="button" class="nav-item" data-view="workflows"><span class="nav-icon">◇</span><span>Workflows</span><span id="nav-workflows" class="nav-count">0</span></button>
+      <button type="button" class="nav-item" data-view="runs"><span class="nav-icon">↗</span><span>Execution runs</span></button>
+      <button type="button" class="nav-item" data-view="approvals"><span class="nav-icon">✓</span><span>Approval inbox</span><span id="nav-approvals" class="nav-count attention">0</span></button>
+      <button type="button" class="nav-item" data-view="outbox"><span class="nav-icon">✉</span><span>Outbox simulation</span></button>
+    </nav>
+    <div class="nav-section-label">GOVERNANCE</div>
+    <nav class="menu" aria-label="Governance navigation">
+      <button type="button" class="nav-item" data-view="audit"><span class="nav-icon">☷</span><span>Audit trail</span></button>
+      <button type="button" class="nav-item" data-view="keys"><span class="nav-icon">⚿</span><span>Access keys</span></button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-protection"><div class="sidebar-protection-icon">♧</div><strong>Safety-first runtime</strong><p>Outbound actions are simulated until individually verified and authorized.</p><span class="protection-status"><i></i> SAFE EXECUTION MODE</span></div>
+    <div class="sidebar-footer"><span class="avatar">NX</span><div><strong>Local operator</strong><small id="role-caption">Not authenticated</small></div><button id="settings-btn" class="icon-button" aria-label="Update API key">⚙</button></div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar"><div class="crumb">NEXUSFLOW <span>/</span> <strong id="breadcrumb">OVERVIEW</strong></div><div class="top-actions"><span class="environment"><i></i> LOCAL WORKSPACE</span><span class="topbar-divider"></span><button id="refresh-btn" class="top-icon-btn" title="Refresh data" aria-label="Refresh data">↻</button><div class="top-avatar">NX</div></div></header>
+
+    <main>
+      <section class="section-view active" id="view-overview" aria-label="Workspace overview">
+        <div class="header-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> OPERATIONS INTELLIGENCE</div><h1>Workflow command center<span class="accent-dot">.</span></h1><p>Orchestrate business logic with explicit approvals, verifiable runs and a complete audit trail.</p></div><button class="btn btn-primary" data-action="create-workflow">＋ Create workflow</button></div>
+        <div class="metrics-grid">
+          <article class="metric-card"><div class="metric-heading">Active workflows <span class="metric-icon lavender">◇</span></div><div class="metric-main"><span id="stat-workflows">—</span><small>Configured pipelines</small></div><div class="metric-foot">Deterministic graph definitions</div></article>
+          <article class="metric-card"><div class="metric-heading">Total executions <span class="metric-icon blue">↗</span></div><div class="metric-main"><span id="stat-runs">—</span><small>Durable run records</small></div><div class="metric-foot">Idempotent by workflow</div></article>
+          <article class="metric-card"><div class="metric-heading">Pending approvals <span class="metric-icon orange">⏱</span></div><div class="metric-main"><span id="stat-approvals">—</span><small>Human decisions needed</small></div><div class="metric-foot">No action before approval</div></article>
+          <article class="metric-card"><div class="metric-heading">Simulated dispatches <span class="metric-icon green">✉</span></div><div class="metric-main"><span id="stat-outbox">—</span><small>Queued messages</small></div><div class="metric-foot">No external sends performed</div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel canvas-panel"><div class="panel-top"><div><div class="eyebrow">WORKFLOW DESIGN</div><h2>How your pipeline executes</h2></div><span class="panel-label">ILLUSTRATIVE GRAPH</span></div>
+            <div class="graph-board"><div class="graph-grid"></div><div class="graph-stage">
+              <div class="graph-node n-trigger"><div class="node-icon trigger">⌁</div><span class="node-text"><strong>Webhook trigger</strong><small>Signed & verified</small></span><span class="node-dot">●</span></div>
+              <div class="graph-link"><span>↓</span></div>
+              <div class="graph-node n-condition"><div class="node-icon condition">◇</div><span class="node-text"><strong>Evaluate rules</strong><small>Deterministic branch</small></span><span class="node-dot">●</span></div>
+              <div class="graph-link"><span>↓</span></div>
+              <div class="graph-node n-approval"><div class="node-icon approval">✓</div><span class="node-text"><strong>Human approval</strong><small>Authorized review</small></span><span class="node-dot">●</span></div>
+              <div class="graph-link"><span>↓</span></div>
+              <div class="graph-node n-outbox"><div class="node-icon outbox">✉</div><span class="node-text"><strong>Simulated outbox</strong><small>No external side effects</small></span><span class="node-dot">●</span></div>
+            </div><div class="graph-watermark">DESIGN · REVIEW · AUTOMATE</div></div>
+            <div class="canvas-foot"><span><i class="legend-dot green"></i> Tenant-isolated runs</span><span><i class="legend-dot purple"></i> Reviewable decisions</span><span><i class="legend-dot orange"></i> Network actions disabled</span></div>
+          </section>
+          <section class="panel aside-panel"><div class="panel-top"><div><div class="eyebrow">LIVE OPERATIONS</div><h2>Activity feed</h2></div><button class="mini-link" data-view="audit">View all ↗</button></div><div id="activity-preview" class="activity-feed"><p class="muted">Connect your workspace to see recent events.</p></div><div class="aside-divider"></div><div class="panel-top"><div><div class="eyebrow">NEEDS ATTENTION</div><h2>Approval queue</h2></div></div><div id="approval-preview" class="approval-preview"><p class="muted">No approvals loaded.</p></div></section>
+        </div>
+        <div class="bottom-panel panel"><div class="bottom-copy"><div class="eyebrow">START AUTOMATING</div><h2>Make your first workflow executable.</h2><p>Start with a bounded lead-triage template, inspect every decision and test using synthetic data.</p></div><div class="bottom-actions"><button class="btn btn-secondary" data-action="demo-seed">Create sample workflow</button><button class="btn btn-link" data-view="workflows">Explore workflows ↗</button></div></div>
+      </section>
+
+      <section class="section-view" id="view-workflows" aria-label="Workflows"><div class="header-row"><div><div class="eyebrow">AUTOMATION LIBRARY</div><h1>Workflows<span class="accent-dot">.</span></h1><p>Defined graphs, explicit revisions and safe execution triggers.</p></div><button class="btn btn-primary" data-action="create-workflow">＋ New workflow</button></div><div class="panel listing-panel"><div class="panel-top"><h2>Configured workflows</h2><span class="panel-label">TENANT-SCOPED</span></div><div id="workflow-list" class="table-wrap"><p class="muted">Connect to load workflows.</p></div></div></section>
+      <section class="section-view" id="view-runs" aria-label="Executions"><div class="header-row"><div><div class="eyebrow">EXECUTION LOGS</div><h1>Execution runs<span class="accent-dot">.</span></h1><p>Durable records, idempotency keys, step outcomes and workflow revisions.</p></div><button class="btn btn-secondary" data-action="refresh">↻ Refresh runs</button></div><div class="panel listing-panel"><div class="panel-top"><h2>Recent executions</h2><span class="panel-label">LATEST 100</span></div><div id="run-list" class="table-wrap"><p class="muted">No runs loaded.</p></div></div></section>
+      <section class="section-view" id="view-approvals" aria-label="Approvals"><div class="header-row"><div><div class="eyebrow">HUMAN IN THE LOOP</div><h1>Approval inbox<span class="accent-dot">.</span></h1><p>Pause sensitive automation until a permitted reviewer explicitly decides.</p></div><button class="btn btn-secondary" data-action="refresh">↻ Refresh approvals</button></div><div id="approval-list" class="cards-list"><p class="muted">Connect to review pending approvals.</p></div></section>
+      <section class="section-view" id="view-outbox" aria-label="Outbox"><div class="header-row"><div><div class="eyebrow">NO NETWORK SIDE EFFECTS</div><h1>Simulation outbox<span class="accent-dot">.</span></h1><p>Messages are recorded locally for inspection—never emailed, messaged or executed.</p></div></div><div class="notice">SAFE MODE ENABLED · Integrations such as Slack, CRM, Stripe and email are roadmap items, not connected providers.</div><div class="panel listing-panel"><div class="panel-top"><h2>Pending simulated dispatches</h2></div><div id="outbox-list" class="table-wrap"></div></div></section>
+      <section class="section-view" id="view-audit" aria-label="Audit trail"><div class="header-row"><div><div class="eyebrow">TRACEABILITY</div><h1>Audit trail<span class="accent-dot">.</span></h1><p>Immutable-style append-only application events, scoped to your workspace.</p></div></div><div class="panel listing-panel"><div class="panel-top"><h2>Latest security & execution events</h2></div><div id="audit-list" class="table-wrap"></div></div></section>
+      <section class="section-view" id="view-keys" aria-label="API keys"><div class="header-row"><div><div class="eyebrow">ACCESS MANAGEMENT</div><h1>API keys<span class="accent-dot">.</span></h1><p>Tenant-scoped roles with one-time token display and revocation.</p></div><button class="btn btn-primary" data-action="create-key">＋ Issue key</button></div><div class="notice">Keys are shown only when issued. Only admin users may create or revoke credentials. Do not paste secrets in screenshots or source code.</div><div class="panel listing-panel"><div class="panel-top"><h2>Workspace credentials</h2></div><div id="keys-list" class="table-wrap"></div></div></section>
+    </main>
+    <footer class="main-footer"><span>© 2026 NextGen Tech Solutions · NexusFlow Enterprise v0.1</span><span>LOCAL-FIRST REFERENCE PLATFORM <b>●</b></span></footer>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="modal" id="auth-modal"><form method="dialog"><div class="modal-top"><div class="eyebrow">SECURE CONNECTION</div><button class="modal-close" value="cancel" aria-label="Close dialog">×</button></div><h2>Connect your workspace</h2><p>Enter an API key generated with <code>nexusflow tenant-create</code>. Secrets remain in this browser tab only.</p><label>Workspace API key<input id="auth-token" type="password" autocomplete="off" spellcheck="false" placeholder="nxf_…" required></label><div class="modal-actions"><button class="btn btn-secondary" value="cancel">Cancel</button><button class="btn btn-primary" id="auth-save" value="default">Connect securely</button></div></form></dialog>
+<dialog class="modal modal-wide" id="workflow-modal"><form method="dialog"><div class="modal-top"><div class="eyebrow">WORKFLOW BUILDER</div><button class="modal-close" value="cancel" aria-label="Close dialog">×</button></div><h2>Create a workflow</h2><p>Start with the sample graph and customize it through version-controlled JSON. No arbitrary scripts or external HTTP calls are supported.</p><label>Workflow name<input id="wf-name" maxlength="100" value="Client lead triage" required></label><label>Description<input id="wf-desc" maxlength="500" value="Human review for high-value inquiries"></label><label>Graph definition (JSON)<textarea id="wf-spec" rows="14" spellcheck="false"></textarea></label><div class="modal-actions"><button class="btn btn-secondary" value="cancel">Cancel</button><button id="wf-submit" class="btn btn-primary" value="default">Create workflow</button></div></form></dialog>
+<dialog class="modal" id="run-modal"><form method="dialog"><div class="modal-top"><div class="eyebrow">EXECUTION TRIGGER</div><button class="modal-close" value="cancel" aria-label="Close dialog">×</button></div><h2>Start a test run</h2><p id="run-target-name">Run a manual event against the selected graph.</p><label>JSON input payload<textarea id="run-payload" rows="7" spellcheck="false">{"name":"Alex Morgan","email":"alex@example.org","budget":2800}</textarea></label><div class="modal-actions"><button class="btn btn-secondary" value="cancel">Cancel</button><button id="run-submit" class="btn btn-primary" value="default">Execute workflow</button></div></form></dialog>
+<dialog class="modal" id="key-modal"><form method="dialog"><div class="modal-top"><div class="eyebrow">CREDENTIALS</div><button class="modal-close" value="cancel" aria-label="Close dialog">×</button></div><h2>Issue an API key</h2><p>Admin only. Store the returned token securely; it cannot be retrieved again.</p><label>Key label<input id="new-key-name" maxlength="90" placeholder="Team member or automation service" required></label><label>Access role<select id="new-key-role"><option value="viewer">Viewer — read only</option><option value="editor">Editor — build and approve</option><option value="admin">Admin — manage credentials</option></select></label><div class="modal-actions"><button class="btn btn-secondary" value="cancel">Cancel</button><button id="key-submit" class="btn btn-primary" value="default">Issue credential</button></div></form></dialog>
+</body>
+</html>

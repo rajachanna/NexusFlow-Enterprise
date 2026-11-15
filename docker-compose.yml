@@ -1,0 +1,18 @@
+services:
+  nexusflow:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    env_file: .env
+    environment:
+      - NF_DB_PATH=/data/nexusflow.sqlite3
+      - NF_HOST=0.0.0.0
+    volumes:
+      - nexusflow_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  nexusflow_data:
