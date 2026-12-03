@@ -142,3 +142,9 @@ This is a serious **working orchestration foundation**, not a production enterpr
 ## Development & license
 
 Built for the [NextGen Tech Solutions engineering portfolio](https://www.nextgentechdev.com/portfolio) by [Raja Channa](https://github.com/rajachanna). **MIT licensed**; the demo does not represent any verified production client integration or revenue results.
+
+---
+
+### Contact & Collaboration
+
+**Telegram:** [@Mukhtiarali_99](https://t.me/Mukhtiarali_99)
